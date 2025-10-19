@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Lo Häggström",
-  description: "Lo häggström CV",
+  description: "Lo häggströms sida med länkar.",
 };
 
 export default function RootLayout({ children }) {

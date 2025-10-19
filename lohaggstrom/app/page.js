@@ -12,8 +12,9 @@ export default function Home() {
     const [hover6, setHover6] = useState(false);
 
     const [isPhone, setIsPhone] = useState(false);
+    const [isMobileBrowser, setIsMobileBrowser] = useState(false);
 
-  // Logik för att bestämma dator eller telefon version.
+  // Logik för att bestämma dator eller telefon version. Först storlek sen webbläsare.
 
   useEffect(() => {
     const handleResize = () => {
@@ -24,6 +25,16 @@ export default function Home() {
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    const checkIfMobile = () => {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isMobile = /android|iphone|ipad|ipod|opera mini/i.test(ua);
+      setIsMobileBrowser(isMobile);
+    };
+
+    checkIfMobile();
   }, []);
 
   // Hur layoten i grunden görs.
@@ -54,6 +65,7 @@ export default function Home() {
   }
   
   // All information utom hover färger på länkarna och ramarna till dem.
+  
   const baseLinkObject = {
     ...linkStyle,
     display: 'flex',
@@ -65,7 +77,7 @@ export default function Home() {
     padding: '18px',
     borderRadius: '60px',
     width: '40%',
-    maxWidth: '45 0px',
+    maxWidth: '450px',
     minWidth: '340px',
     height: '95px',
     marginBottom: '23px',
@@ -77,56 +89,56 @@ export default function Home() {
 
   const linkObject1 = {
     ...baseLinkObject,
-    backgroundColor: hover1 ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
-    border: `5px solid ${hover1 ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
-    cursor: hover1 ? "none" : "pointer",
-    filter: hover1 ? "brightness(60%)" : "brightness(100%)",
-    opacity: hover1 ? 0.9 : 1,
+    backgroundColor: hover1 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
+    border: `5px solid ${hover1 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
+    // cursor: hover1 ? "none" : "pointer",
+    filter: hover1 && !isMobileBrowser ? "brightness(60%)" : "brightness(100%)",
+    opacity: hover1 && !isMobileBrowser ? 0.9 : 1,
   }
 
   const linkObject2 = {
     ...baseLinkObject,
-    backgroundColor: hover2 ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
-    border: `5px solid ${hover2 ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
-    cursor: hover2 ? "none" : "pointer",
-    filter: hover2 ? "brightness(60%)" : "brightness(100%)",
-    opacity: hover2 ? 0.9 : 1,
+    backgroundColor: hover2 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
+    border: `5px solid ${hover2 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
+    // cursor: hover2 ? "none" : "pointer",
+    filter: hover2 && !isMobileBrowser ? "brightness(60%)" : "brightness(100%)",
+    opacity: hover2 && !isMobileBrowser ? 0.9 : 1,
   }
 
   const linkObject3 = {
     ...baseLinkObject,
-    backgroundColor: hover3 ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
-    border: `5px solid ${hover3 ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
-    cursor: hover3 ? "none" : "pointer",
-    filter: hover3 ? "brightness(60%)" : "brightness(100%)",
-    opacity: hover3 ? 0.9 : 1,
+    backgroundColor: hover3 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
+    border: `5px solid ${hover3 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
+    // cursor: hover3 ? "none" : "pointer",
+    filter: hover3 && !isMobileBrowser ? "brightness(60%)" : "brightness(100%)",
+    opacity: hover3 && !isMobileBrowser ? 0.9 : 1,
   }
 
   const linkObject4 = {
     ...baseLinkObject,
-    backgroundColor: hover4 ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
-    border: `5px solid ${hover4 ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
-    cursor: hover4 ? "none" : "pointer",
-    filter: hover4 ? "brightness(60%)" : "brightness(100%)",
-    opacity: hover4 ? 0.9 : 1,
+    backgroundColor: hover4 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
+    border: `5px solid ${hover4 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
+    // cursor: hover4 ? "none" : "pointer",
+    filter: hover4 && !isMobileBrowser ? "brightness(60%)" : "brightness(100%)",
+    opacity: hover4 && !isMobileBrowser ? 0.9 : 1,
   }
 
   const linkObject5 = {
     ...baseLinkObject,
-    backgroundColor: hover5 ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
-    border: `5px solid ${hover5 ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
-    cursor: hover5 ? "none" : "pointer",
-    filter: hover5 ? "brightness(60%)" : "brightness(100%)",
-    opacity: hover5 ? 0.9 : 1,
+    backgroundColor: hover5 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
+    border: `5px solid ${hover5 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
+    // cursor: hover5 ? "none" : "pointer",
+    filter: hover5 && !isMobileBrowser ? "brightness(60%)" : "brightness(100%)",
+    opacity: hover5 && !isMobileBrowser ? 0.9 : 1,
   }
 
   const linkObject6 = {
     ...baseLinkObject,
-    backgroundColor: hover6 ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
-    border: `5px solid ${hover6 ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
-    cursor: hover6 ? "none" : "pointer",
-    filter: hover6 ? "brightness(60%)" : "brightness(100%)",
-    opacity: hover6 ? 0.9 : 1,
+    backgroundColor: hover6 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--lighter-foreground)",
+    border: `5px solid ${hover6 && !isMobileBrowser ? "rgba(151, 151, 151, 1)" : "var(--foreground)"}`,
+    // cursor: hover6 ? "none" : "pointer",
+    filter: hover6 && !isMobileBrowser ? "brightness(60%)" : "brightness(100%)",
+    opacity: hover6 && !isMobileBrowser ? 0.9 : 1,
   }
 
 
@@ -148,7 +160,7 @@ export default function Home() {
   const pictureContainer = {
     position: "relative",
     width: "100%",
-    height: "300px",
+    height: "330px",
     overflow: "hidden",
   }
 
@@ -195,6 +207,9 @@ export default function Home() {
         fill
         src="/bild_lo_wide.jpg"
         alt="Bild av Lo Häggström"
+        priority                 // ← talar om för Next att preloada
+        fetchPriority="high"     // ← lägger fetchpriority=high på <img>
+        sizes="100vw" 
       />
       <div style={blurLayer} />
       <div style={fadeToBlack} />
@@ -229,6 +244,8 @@ export default function Home() {
             width={1000}
             height={1000}
             style={profilePictureComputerStyle}
+            priority
+            fetchPriority="high"
       />
     </div>
   )
@@ -245,6 +262,8 @@ export default function Home() {
           style={linkObject1}
           onMouseEnter={() => setHover1(true)}
           onMouseLeave={() => setHover1(false)}
+          onFocus={() => setHover1(true)}
+          onBlur={() => setHover1(false)}
         >
             <Image
               style={linkImage}
@@ -263,6 +282,8 @@ export default function Home() {
           style={linkObject2}
           onMouseEnter={() => setHover2(true)}
           onMouseLeave={() => setHover2(false)}
+          onFocus={() => setHover2(true)}
+          onBlur={() => setHover2(false)}
         >
             <Image
               style={linkImage}
@@ -282,6 +303,8 @@ export default function Home() {
           style={linkObject3}
           onMouseEnter={() => setHover3(true)}
           onMouseLeave={() => setHover3(false)}
+          onFocus={() => setHover3(true)}
+          onBlur={() => setHover3(false)}
         >
             <Image
               style={linkImage}
@@ -301,6 +324,8 @@ export default function Home() {
           style={linkObject4}
           onMouseEnter={() => setHover4(true)}
           onMouseLeave={() => setHover4(false)}
+          onFocus={() => setHover4(true)}
+          onBlur={() => setHover4(false)}
         >
             <Image
               style={linkImage}
@@ -319,6 +344,8 @@ export default function Home() {
           style={linkObject5}
           onMouseEnter={() => setHover5(true)}
           onMouseLeave={() => setHover5(false)}
+          onFocus={() => setHover5(true)}
+          onBlur={() => setHover5(false)}
         >
             <Image
               style={linkImage}
@@ -338,6 +365,8 @@ export default function Home() {
           style={linkObject6}
           onMouseEnter={() => setHover6(true)}
           onMouseLeave={() => setHover6(false)}
+          onFocus={() => setHover6(true)}
+          onBlur={() => setHover6(false)}
         >
             <Image
               style={linkImage}
